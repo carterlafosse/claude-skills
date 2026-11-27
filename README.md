@@ -26,8 +26,6 @@ I built these after thinking about where AI actually saves people time at work: 
 
 ## Testing
 
-## Testing
-
 I tested each skill on messy, realistic inputs, especially the edge cases: notes where nobody owns a task, vague tickets, phishing, and questions the policy doesn't cover. When something went wrong, I fixed the rule and ran it again. A few things I changed along the way:
 
 - **meeting-notes kept adding a comment after the recap.** A rule saying "don't" wasn't enough, so I told it exactly where the output starts and stops. That fixed it.
