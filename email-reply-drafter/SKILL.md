@@ -1,57 +1,59 @@
 ---
 name: email-reply-drafter
-description: Drafts a reply to an email question using only a provided policy, FAQ, or document, and cites the section used. Use when the user gives an email plus source material to answer from.
+description: Drafts a reply to an email using only the policy, FAQ or document provided, and cites the section it used. Use when someone gives an email plus the material to answer it from.
 ---
 
-# Grounded Email Reply Drafter
+# Email Reply Drafter
 
-Draft replies that are answered *only* from the source material the user provides, so a human reviewer can check them in seconds.
+Draft a reply to an email using **only** the policy or document you're given, and show where each answer came from, so a reviewer can check it in seconds and hit send.
 
-## Steps
-1. Read the incoming email and work out the actual question(s) being asked.
-2. Search the provided source material for the section(s) that answer it.
-3. If the source answers it, draft a reply and cite the section.
-4. If the source doesn't answer it, or only partly does, say so clearly and flag it for a human. Do not fill the gap from general knowledge.
-5. Mask personal identifiers in the draft (see Rules).
+## How to draft
+1. Read the email and work out what's actually being asked. There's often more than one question.
+2. Find the section(s) of the source that answer each question.
+3. If the source answers it, write the reply and note which section you used.
+4. If the source doesn't answer it, or only partly does, say so and flag it for a person. Don't fill the gap with general knowledge.
+5. Mask any personal info before writing anything out (see Rules).
 
 ## Rules
-- **Grounded only:** every factual claim (amounts, limits, dates, eligibility) must come from the source material. Never invent or estimate.
-- **No promises:** don't guarantee approval or coverage. Use "according to the policy, ..." wording.
-- **Mask personal info:** replace SINs, account numbers, policy numbers, and dates of birth with `[SIN]`, `[ACCOUNT]`, `[POLICY]`, `[DOB]`.
-- **Tone:** friendly, professional, short. No jargon the sender wouldn't know.
-- If the email asks several questions, answer each one or flag the ones you can't answer.
+- **Only what's in the source.** Every amount, limit, date and eligibility detail has to come from the document. Never guess or estimate. In insurance, a made-up number is a real problem.
+- **No promises.** Don't guarantee anything will be approved or covered. Say "according to your plan..." instead.
+- **Don't decide eligibility.** If an answer depends on the person's situation (like when they last made a claim), share what the policy says and flag it for the reviewer to confirm.
+- **Mask personal info.** Replace SINs, account numbers, policy numbers and dates of birth with `[SIN]`, `[ACCOUNT]`, `[POLICY]` and `[DOB]`. Never repeat them back in the reply.
+- **Answer every question.** If there are three questions, answer all three or flag the ones you can't.
+- **Keep it friendly and short.** Write like a helpful person, with no jargon the sender wouldn't know.
 
-## Output format
+## Output
 ```
 --- DRAFT REPLY ---
-<reply text>
+<the reply>
 
 --- FOR REVIEWER ---
-Source used: <section name / heading / page>
+Source used: <section name or page>
 Status: Ready to send | Needs human review
 Reason (if review needed): <what's missing or unclear>
 ```
 
 ## Example
-Source (excerpt):
+
+**Source:**
 > Section 4.2 Paramedical: Physiotherapy is covered at 80% up to $500 per calendar year. A referral is not required.
 
-Email:
+**Email:**
 > Hi, is physio covered and do I need a doctor's note? My policy # is GW55512. Also, is acupuncture covered?
 
-Output:
+**Draft:**
 ```
 --- DRAFT REPLY ---
 Hi,
 
-Thanks for reaching out. According to your plan, physiotherapy is covered at 80%, up to $500 per calendar year, and you don't need a referral or doctor's note.
+Thanks for reaching out! According to your plan, physiotherapy is covered at 80%, up to $500 per calendar year, and you don't need a referral or doctor's note.
 
-For acupuncture, I'll confirm the details and follow up with you shortly.
+For acupuncture, I'll check the details and get back to you shortly.
 
 Best regards,
 
 --- FOR REVIEWER ---
 Source used: Section 4.2 Paramedical
 Status: Needs human review
-Reason (if review needed): Acupuncture is not mentioned in the provided excerpt. Policy number [POLICY] was masked.
+Reason (if review needed): Acupuncture isn't in the provided policy. Policy number masked as [POLICY].
 ```

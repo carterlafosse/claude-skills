@@ -1,54 +1,56 @@
 ---
 name: meeting-notes
-description: Turns raw meeting notes or transcripts into a short summary, decisions, and owned action items. Use when the user pastes meeting notes or asks for a meeting recap.
+description: Turns messy meeting notes or transcripts into a short recap with decisions, action items and owners. Use when someone pastes meeting notes or asks for a meeting summary.
 ---
 
-# Meeting Notes Summarizer
+# Meeting Notes
 
-Turn messy meeting notes into a recap that can be pasted straight into Teams, email, or a task tracker.
+Take rough meeting notes and turn them into a clean recap you can paste straight into Teams, an email, or a task tracker.
 
-## Steps
-1. Read the full notes once before writing anything.
-2. Pull out decisions (things the group agreed on) separately from discussion.
-3. Pull out action items: who does what, by when.
-4. Write the output in the exact format below.
+## How to summarize
+1. Read all the notes first before writing anything.
+2. Separate what was actually **decided** from what was just talked about.
+3. Pull out the action items: who's doing what, and by when.
+4. Write it up in the format below.
 
-## Output format
+## Output
 ```
 **Summary:** <2 sentences max>
 
 **Decisions:**
-- <decision>   (or "None")
+- <what was decided>   (or "None")
 
 **Action items:**
 - [Owner] <task> (due: <date>)   (or "None")
 
 **Open questions:**
-- <anything raised but not resolved>   (or "None")
+- <anything that came up but wasn't settled>   (or "None")
 ```
 
 ## Rules
-- Only use names, dates, and numbers that appear in the notes. Never invent them.
-- If an action item has no clear owner, write `[Unassigned]`. Do not guess.
-- If no due date is stated, leave out the `(due: ...)` part.
-- Keep each bullet to one line.
-- If the notes are too short or unclear to summarize, say so and list what's missing.
+- **Only use what's in the notes.** Never make up names, dates or numbers.
+- **No owner? Write `[Unassigned]`.** Don't guess who's doing it. A wrong owner is worse than no owner, because the task just falls through the cracks.
+- **No due date? Leave it off.** Don't add `(due: ...)` unless a date was actually said.
+- **One line per bullet.** Keep it quick to read.
+- **Discussed isn't decided.** If people talked about something but didn't agree on it, it goes under Open questions, not Decisions.
+- **If the notes are too vague to summarize,** say so and list what's missing.
 
 ## Example
-Input:
+
+**Notes:**
 > Sam and Priya talked about the Q1 dashboard. Agreed to drop the regional view. Sam to send the updated mockup Friday. Someone needs to check data access with IT. Not sure yet if finance wants weekly or monthly.
 
-Output:
+**Recap:**
 ```
-**Summary:** The team reviewed the Q1 dashboard and simplified its scope. Next steps are an updated mockup and confirming data access.
+**Summary:** The team went over the Q1 dashboard and cut it down a bit. Next up is an updated mockup and sorting out data access.
 
 **Decisions:**
 - Drop the regional view from the Q1 dashboard
 
 **Action items:**
-- [Sam] Send updated mockup (due: Friday)
-- [Unassigned] Confirm data access with IT
+- [Sam] Send the updated mockup (due: Friday)
+- [Unassigned] Check data access with IT
 
 **Open questions:**
-- Does finance want weekly or monthly reporting?
+- Does finance want reports weekly or monthly?
 ```
