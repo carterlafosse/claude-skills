@@ -26,4 +26,10 @@ I built these after thinking about where AI actually saves people time at work: 
 
 ## Testing
 
-I tested each skill on messy, realistic inputs, especially the edge cases: notes where nobody owns a task, vague tickets, and questions the policy doesn't cover. When a skill got something wrong, I tightened the rule in its `SKILL.md` and ran it again.
+## Testing
+
+I tested each skill on messy, realistic inputs, especially the edge cases: notes where nobody owns a task, vague tickets, phishing, and questions the policy doesn't cover. When something went wrong, I fixed the rule and ran it again. A few things I changed along the way:
+
+- **meeting-notes kept adding a comment after the recap.** A rule saying "don't" wasn't enough, so I told it exactly where the output starts and stops. That fixed it.
+- **ticket-triage kept adding useful follow-up steps outside the format.** Instead of blocking them, I gave them a home: a `Then:` line that only shows up on urgent or security tickets.
+- **email-reply-drafter told a sender not to email their SIN.** It was a good idea it came up with on its own, so I made it a rule so it happens every time.
