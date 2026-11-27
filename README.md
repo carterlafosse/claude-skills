@@ -1,24 +1,29 @@
 # claude-skills
 
-Small, reusable [Agent Skills](https://agentskills.io/specification) for common workplace workflows. Each skill is a folder with a `SKILL.md` that tells Claude when to use it and exactly how to do the task.
+A few reusable Claude skills I built for everyday work tasks. Each skill is just a folder with a `SKILL.md` file that tells Claude when to use it and exactly how to do the job, so you get the same quality result every time instead of re-explaining the task.
+
+I built these after thinking about where AI actually saves people time at work: the repetitive stuff like summarizing meetings, sorting IT tickets, and answering the same questions over email.
 
 | Skill | What it does |
 |---|---|
-| `meeting-notes` | Raw notes → summary, decisions, owned action items |
-| `ticket-triage` | IT ticket → category, P1–P4 priority, first step, questions to ask |
-| `email-reply-drafter` | Email + policy doc → grounded draft reply with a cited source and review flag |
+| `meeting-notes` | Turns messy meeting notes into a short summary, decisions, and action items with owners |
+| `ticket-triage` | Takes an IT ticket and gives it a category, a P1–P4 priority, a first troubleshooting step, and questions to ask the user |
+| `email-reply-drafter` | Drafts a reply using only a policy or FAQ you give it, cites the section it used, and flags anything it can't answer |
 
-## Design choices
-- **Fixed output formats** so results can be pasted into tools or parsed by code without reformatting.
-- **Grounded, no guessing:** skills say `[Unassigned]`, "Ask the user," or "Needs human review" instead of inventing facts.
-- **Human in the loop:** outputs are drafts and recommendations. A person approves anything that goes out.
-- **Personal info masking** in the email drafter, since real inboxes contain SINs and policy numbers.
-- **One job per skill:** narrow skills trigger more reliably and are easier to test.
+## Why I built them this way
 
-## Install
-**Claude Code:** copy a skill folder to `~/.claude/skills/` (personal) or `.claude/skills/` in a repo (shared with the team).
+- **Same format every time.** The output can go straight into Teams, an email, or a ticketing system without anyone cleaning it up.
+- **No guessing.** If something's missing, the skill says so (`[Unassigned]`, "Ask the user", "Needs human review") instead of making it up. A wrong answer is worse than a blank one.
+- **A person stays in charge.** Everything is a draft or a recommendation. Someone reviews it before it goes anywhere.
+- **Personal info gets masked.** Real inboxes have SINs and policy numbers in them, so the email drafter replaces them with placeholders like `[SIN]`.
+- **One job per skill.** Small, focused skills trigger more reliably and are way easier to test than one skill that tries to do everything.
 
-**Claude.ai:** zip the skill folder itself (e.g. `meeting-notes.zip` containing `meeting-notes/SKILL.md`) and upload it in your Skills settings.
+## How to use them
+
+**Claude Code:** copy a skill folder into `~/.claude/skills/` to use it everywhere, or into `.claude/skills/` inside a repo to share it with your team.
+
+**Claude.ai:** zip the skill folder itself (so `meeting-notes.zip` contains `meeting-notes/SKILL.md`) and upload it in your Skills settings.
 
 ## Testing
-Each skill was tested against several real-style inputs, including edge cases (missing owners, vague tickets, questions the source doesn't cover). When something broke, I updated a rule and re-ran.
+
+I tested each skill on messy, realistic inputs, especially the edge cases: notes where nobody owns a task, vague tickets, and questions the policy doesn't cover. When a skill got something wrong, I tightened the rule in its `SKILL.md` and ran it again.
