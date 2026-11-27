@@ -34,6 +34,7 @@ Take rough meeting notes and turn them into a clean recap you can paste straight
 - **One line per bullet.** Keep it quick to read.
 - **Discussed isn't decided.** If people talked about something but didn't agree on it, it goes under Open questions, not Decisions.
 - **If the notes are too vague to summarize,** say so and list what's missing.
+- **Nothing outside the format.** No extra notes or explanations after the recap. If something important doesn't fit a section, put it under Open questions.
 
 ## Example
 
