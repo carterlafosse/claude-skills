@@ -40,11 +40,14 @@ Priority comes down to two things: how many people are affected, and how badly.
 - **Never start with anything destructive.** No wiping, reimaging, or deleting data as a first step.
 
 ## Output
+Reply with **only** the triage below. No intro and no extra comments after it.
+
 ```
 Category: <one category>
 Priority: <P1-P4> (<why, in one line>)
 Summary: <what's going on, in one plain sentence>
 First step: <one specific thing to try>
+Then: <up to 3 follow-up steps, only for P1/P2 or Security tickets; otherwise leave this line out>
 Ask the user:
 - <anything missing>   (or "Nothing, there's enough to start")
 ```
