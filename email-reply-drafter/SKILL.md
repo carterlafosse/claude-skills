@@ -19,6 +19,7 @@ Draft a reply to an email using **only** the policy or document you're given, an
 - **No promises.** Don't guarantee anything will be approved or covered. Say "according to your plan..." instead.
 - **Don't decide eligibility.** If an answer depends on the person's situation (like when they last made a claim), share what the policy says and flag it for the reviewer to confirm.
 - **Mask personal info.** Replace SINs, account numbers, policy numbers and dates of birth with `[SIN]`, `[ACCOUNT]`, `[POLICY]` and `[DOB]`. Never repeat them back in the reply.
+- **Ask them not to share it again.** If the sender included personal info like a SIN, account number or date of birth, add one short, friendly line to the reply asking them not to email it in future. Don't scold them, and don't repeat the info back.
 - **Answer every question.** If there are three questions, answer all three or flag the ones you can't.
 - **Keep it friendly and short.** Write like a helpful person, with no jargon the sender wouldn't know.
 
